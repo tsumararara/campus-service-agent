@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「一站式」校园服务智能客服 · 赛题二演示</title>
+<link rel="stylesheet" href="/web/style.css?v=4">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div class="logo">🎓</div>
+      <div class="brand">
+        「一站式」校园服务智能客服
+        <small>赛题二 · AI 智能体 · 业务流程自动化　|
+          <span id="engineTag">检索增强引擎</span>
+        </small>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-view="chat">对话</button>
+      <button class="tab" data-view="workbench">客服工作台</button>
+      <button class="tab" data-view="dashboard">数据看板</button>
+      <button class="tab" data-view="kb">知识库</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 对话 ============ -->
+  <section class="view on" id="view-chat">
+    <div class="quick" id="quick">
+      <button>校园卡丢了怎么办</button>
+      <button>那个证明怎么开</button>
+      <button>宿舍水管漏水了找谁</button>
+      <button>我要投诉食堂卫生</button>
+      <button>图书馆几点关门</button>
+      <button>补卡多少钱</button>
+    </div>
+    <div id="messages"></div>
+  </section>
+
+  <!-- ============ 工作台 ============ -->
+  <section class="view" id="view-workbench">
+    <div class="notice">
+      人工确认节点：红档工单必须由客服「接单 → 回复」才算处理完，智能体不会自动关单；客服看到的是 4 行摘要卡，不用翻聊天记录。
+    </div>
+    <div class="card">
+      <h3>工单列表 <span class="muted" id="tkCount"></span>
+        <button id="refreshTickets" style="margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer">刷新</button>
+      </h3>
+      <div id="tickets" class="empty">暂无工单。去「对话」里问一个需要人工的问题试试。</div>
+    </div>
+  </section>
+
+  <!-- ============ 看板 ============ -->
+  <section class="view" id="view-dashboard">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <h3>三色分流分布</h3>
+      <div id="colorBars"></div>
+      <p class="tiny" style="margin:10px 0 0">
+        绿档＝直接回答；黄档＝追问补全；红档＝转人工。全部数字实时读 <code>logs/turns.jsonl</code> 聚合，没有预置值。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>离线评测结果（可复算）</h3>
+      <div id="reportBox" class="muted">正在读取 reports/eval_report.json …</div>
+      <p class="tiny" style="margin:10px 0 0">
+        69 条开发集用于调阈值，31 条留出集只在最终报告里评估一次。跑 <code>python tools/run_eval.py</code> 可复现。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>未命中问题 · 知识库补丁清单</h3>
+      <div id="gaps" class="empty">暂无未命中问题。</div>
+    </div>
+  </section>
+
+  <!-- ============ 知识库 ============ -->
+  <section class="view" id="view-kb">
+    <div class="notice">
+      模拟数据声明：以下条款、电话、窗口号均为教学演示用示例，不对应任何真实学校；正式使用须以本校公开文件逐条校准。
+    </div>
+    <div class="card">
+      <h3>FAQ 知识库 <span class="muted" id="kbCount"></span></h3>
+      <input class="search" id="kbSearch" placeholder="搜索问题、关键词，如「补办」「逾期」">
+      <div id="kbList"></div>
+    </div>
+    <div class="card">
+      <h3>办事指南（10 份）</h3>
+      <div id="guideList"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="composer" id="composer">
+  <div class="composer-inner">
+    <input id="input" placeholder="用大白话问，比如：饭卡丢了去哪补" autocomplete="off">
+    <button id="send">发送</button>
+  </div>
+</div>
+
+<script src="/web/captions.js?v=4"></script>
+<script src="/web/app.js?v=4"></script>
+</body>
+</html>
+
+
+
